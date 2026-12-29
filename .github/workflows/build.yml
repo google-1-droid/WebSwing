@@ -1,5 +1,4 @@
 
-
 name: Build WebSwing
 
 on:
@@ -15,15 +14,17 @@ jobs:
       - name: Get source
         uses: actions/checkout@v4
 
+      - name: Extract WebSwing
+        run: |
+          ls -la
+          unzip -o WebSwing-Paper-1.21.11-Source.zip
+          ls -la WebSwing
+
       - name: Install Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-
-      - name: Extract WebSwing
-        run: unzip WebSwing-Paper-1.21.11-Source.zip
 
       - name: Build plugin
         run: mvn -B -f WebSwing/pom.xml clean package
@@ -32,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WebSwing-JAR
-          path: WebSwing/target/*.jar
+          path: WebSwing/target/WebSwing-1.0.0.jar
